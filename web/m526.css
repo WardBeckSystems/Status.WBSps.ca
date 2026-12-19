@@ -1,0 +1,19 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/* M526 CHANNEL STATUS (m526.ts): the black glass of the archive's display module, its numbers lit from behind: white
+   for assigned and on, red for assigned and muted, dark otherwise. The glass fills the module, 49 rows. */
+.m526-mod { display: flex; flex-direction: column; }
+.m526-mod .m526-glass {
+  flex: 1 1 auto; min-height: 0; margin: 4px 5px; padding: 6px 4px; border-radius: 2px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(49, minmax(0, 1fr)); column-gap: 4px;
+  background: linear-gradient(160deg, #15161a 0%, #070708 55%, #111215 100%);
+  box-shadow: inset 0 0 0 1px #2c2e33, inset 0 2px 8px rgba(0, 0, 0, 0.8);
+  container-type: size;
+}
+.m526-mod .m526-n {
+  display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; white-space: nowrap;
+  font: 700 clamp(5px, 1.55cqh, 11px)/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.02em;
+  color: #3b3d42; /* the print on the glass, unlit */
+}
+.m526-mod .m526-h { color: #8a8d93; letter-spacing: 0.06em; font-size: clamp(4px, 1.3cqh, 9px); }
+.m526-mod .m526-on { color: #fff7e8; text-shadow: 0 0 3px rgba(255, 236, 200, 0.95), 0 0 8px rgba(255, 214, 150, 0.6); }
+.m526-mod .m526-mute { color: #ff4a3d; text-shadow: 0 0 3px rgba(255, 60, 40, 0.95), 0 0 8px rgba(255, 40, 20, 0.6); }

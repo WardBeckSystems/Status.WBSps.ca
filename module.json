@@ -1,0 +1,52 @@
+{
+  "modules": [
+    {
+      "model": "M526",
+      "name": "Channel Status Module",
+      "does": "CHANNEL STATUS",
+      "view": "faders",
+      "archive": "WardBeckSystems/MODULES.COMPUTERS.M526",
+      "from": "M526",
+      "core": {
+        "repo": "WardBeckSystems/Status.WBSps.ca",
+        "path": "web",
+        "crate": null
+      },
+      "engine": null,
+      "io": {
+        "in": "none",
+        "out": "none"
+      },
+      "guide": [
+        "WATCH a number light white: assigned and on.",
+        "WATCH it turn red: assigned and muted.",
+        "PUSH CH ON on a fader to see it.",
+        "WATCH SUB and MSTR light for the bank."
+      ]
+    },
+    {
+      "model": "M524A",
+      "name": "Computer Status Module",
+      "does": "COMPUTER STATUS",
+      "view": "fadersroute",
+      "archive": "WardBeckSystems/MODULES.COMPUTERS.M524A-24V-Dual-Lamp-Relay-Power-Supply",
+      "from": "M524A",
+      "core": {
+        "repo": "WardBeckSystems/Status.WBSps.ca",
+        "path": "web",
+        "crate": null
+      },
+      "engine": null,
+      "io": {
+        "in": "none",
+        "out": "none"
+      },
+      "guide": [
+        "TYPE a number, then GRP A: GCA n is group A.",
+        "TYPE a channel, then CH: it is picked, it blinks.",
+        "PUSH GRP A or GRP B: the channel goes on that GCA, or off it.",
+        "PUSH CH (red): its ON. S: its SOLO. S/OFF: every SOLO off."
+      ]
+    }
+  ]
+}

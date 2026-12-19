@@ -1,0 +1,27 @@
+{
+  "views": [
+    {
+      "view": "faders",
+      "minModules": 1,
+      "models": [
+        "M526"
+      ],
+      "selectors": {
+        ".m526-mod": 1,
+        ".m526-mod .m526-n": 70
+      }
+    },
+    {
+      "view": "fadersroute",
+      "minModules": 1,
+      "models": [
+        "M524A"
+      ],
+      "selectors": {
+        ".m524a-mod": 1,
+        ".m524a-mod .m524-row": 56,
+        ".m524a-mod .m524-k": 24
+      }
+    }
+  ]
+}

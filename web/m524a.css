@@ -1,0 +1,40 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/* M524A COMPUTER STATUS (m524a.ts): the glass of numbers with a dash lamp each side (GRP A ASSIGN · CH/S STATUS ·
+   GRP B ASSIGN), the amber / white / red keys, the SWITCHER SOURCE window and the keypad, as on the user's drawing. */
+.m524a-mod { display: flex; flex-direction: column; gap: 3px; container-type: inline-size; }
+.m524a-mod .m524-glass {
+  flex: 1 1 auto; min-height: 0; margin: 2px 4px 0; padding: 3px 2px; border-radius: 2px; display: flex; flex-direction: column; gap: 2px;
+  container-type: size; background: linear-gradient(180deg, #2c2625 0%, #24201f 18%, #1e1b1a 85%, #181514 100%); box-shadow: inset 0 0 0 1px #1a1817;
+}
+.m524a-mod .m524-heads { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; font: 700 min(8cqi, 1.7cqh, 10px)/1.05 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #eceef1; }
+.m524a-mod .m524-blk { flex: 12 1 0; min-height: 0; display: flex; flex-direction: column; }
+.m524a-mod .m524-heads + .m524-blk { flex-grow: 8; } /* the sub-groups: 8 rows to the channels' 12 */
+.m524a-mod .m524-row, .m524a-mod .m524-none { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 1.1fr 1fr 1fr 1.1fr 1fr; align-items: center; justify-items: center; }
+/* 62 rows of glass: a number is as tall as its row lets it be */
+.m524a-mod .m524-row > b { font: 700 min(9cqi, 1.45cqh, 9px)/1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #c9cbcf; }
+.m524a-mod .m524-d { display: block; width: 55%; height: max(1px, 22%); max-height: 3px; border-radius: 1px; background: #3a3434; }
+.m524a-mod .m524-d.m524-on { background: #fff6e6; box-shadow: 0 0 3px #ffe9c4, 0 0 6px rgba(255, 220, 160, 0.6); }
+.m524a-mod .m524-d.m524-mute { background: #ff4a3d; box-shadow: 0 0 3px #ff3b2e, 0 0 6px rgba(255, 50, 30, 0.6); }
+.m524a-mod .m524-d.m524-solo { background: #ffc130; box-shadow: 0 0 3px #ffb300, 0 0 6px rgba(255, 180, 0, 0.6); }
+.m524a-mod .m524-pick > b { color: #fff; animation: m524-blink 0.8s steps(2, jump-none) infinite; }
+@keyframes m524-blink { 50% { color: #5a5555; } }
+.m524a-mod .m524-keys, .m524a-mod .m524-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0 4px; }
+.m524a-mod .m524-k {
+  min-height: 16px; padding: 0; border: 1px solid #18191b; border-radius: 2px; cursor: pointer; font: 700 clamp(4px, 5.5cqi, 9px)/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  box-shadow: inset 0 0 0 2px #e6e4d8; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.m524a-mod .m524-k:disabled { cursor: default; opacity: 0.75; }
+.m524a-mod .m524-k:active:not(:disabled) { transform: translateY(1px); }
+.m524a-mod .m524-amber { background: linear-gradient(180deg, #ffd54f, #ffb300 45%, #e68a00); color: #3e2723; }
+.m524a-mod .m524-white { background: linear-gradient(180deg, #f7f6ef, #ebe9de 50%, #d2cfc0); color: #615d52; }
+.m524a-mod .m524-red { background: linear-gradient(180deg, #ef5350, #d32f2f 45%, #9a1b1b); color: #3e2723; }
+.m524a-mod .m524-cap { background: linear-gradient(180deg, #f4f2ea, #d5d2c3); color: #6a665b; box-shadow: inset 0 0 0 2px #706d62; }
+.m524a-mod .m524-k small { font-size: 0.75em; color: #8a8f96; }
+.m524a-mod .m524-lamp { align-self: center; justify-self: center; width: 10px; height: 10px; border-radius: 50%; background: #5e1d1b; box-shadow: 0 0 0 3px #eceae0, 0 0 0 4px #9e9b8f; }
+.m524a-mod .m524-lamp.lit { background: #ff3b30; box-shadow: 0 0 0 3px #eceae0, 0 0 0 4px #9e9b8f, 0 0 8px #ff3b30; }
+.m524a-mod .m524-win {
+  margin: 0 6px; padding: 3px 4px; border-radius: 2px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 2px 4px;
+  background: linear-gradient(135deg, #151518, #0b0b0d 50%, #121215); box-shadow: inset 0 0 0 1px #1b1c1f;
+  font: 700 clamp(3px, 4.6cqi, 7px)/1.1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #e2e4e8;
+}
+.m524a-mod .m524-win b { display: block; color: #ff4a3d; text-shadow: 0 0 3px rgba(255, 60, 40, 0.8); font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
