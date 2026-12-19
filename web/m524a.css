@@ -17,7 +17,7 @@
 .m524a-mod .m524-d.m524-mute { background: #ff4a3d; box-shadow: 0 0 3px #ff3b2e, 0 0 6px rgba(255, 50, 30, 0.6); }
 .m524a-mod .m524-d.m524-solo { background: #ffc130; box-shadow: 0 0 3px #ffb300, 0 0 6px rgba(255, 180, 0, 0.6); }
 .m524a-mod .m524-pick > b { color: #fff; animation: m524-blink 0.8s steps(2, jump-none) infinite; }
-@keyframes m524-blink { 50% { color: #5a5555; } }
+@keyframes m524-blink { 50% { opacity: 0.3; } }
 .m524a-mod .m524-keys, .m524a-mod .m524-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0 4px; }
 .m524a-mod .m524-k {
   min-height: 16px; padding: 0; border: 1px solid #18191b; border-radius: 2px; cursor: pointer; font: 700 clamp(4px, 5.5cqi, 9px)/1 'Helvetica Neue', Helvetica, Arial, sans-serif;

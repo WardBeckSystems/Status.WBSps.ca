@@ -5,8 +5,8 @@
       "name": "Channel Status Module",
       "does": "CHANNEL STATUS",
       "view": "faders",
-      "archive": "WardBeckSystems/MODULES.COMPUTERS.M526",
-      "from": "M526",
+      "archive": "M526",
+      "from": null,
       "core": {
         "repo": "WardBeckSystems/Status.WBSps.ca",
         "path": "web",
@@ -18,9 +18,8 @@
         "out": "none"
       },
       "guide": [
-        "WATCH a number light white: assigned and on.",
-        "WATCH it turn red: assigned and muted.",
-        "PUSH CH ON on a fader to see it.",
+        "WATCH a lit number: assigned and on.",
+        "WATCH a red number: assigned and muted.",
         "WATCH SUB and MSTR light for the bank."
       ]
     },
@@ -29,8 +28,8 @@
       "name": "Computer Status Module",
       "does": "COMPUTER STATUS",
       "view": "fadersroute",
-      "archive": "WardBeckSystems/MODULES.COMPUTERS.M524A-24V-Dual-Lamp-Relay-Power-Supply",
-      "from": "M524A",
+      "archive": "M524A",
+      "from": null,
       "core": {
         "repo": "WardBeckSystems/Status.WBSps.ca",
         "path": "web",
@@ -42,10 +41,11 @@
         "out": "none"
       },
       "guide": [
-        "TYPE a number, then GRP A: GCA n is group A.",
-        "TYPE a channel, then CH: it is picked, it blinks.",
-        "PUSH GRP A or GRP B: the channel goes on that GCA, or off it.",
-        "PUSH CH (red): its ON. S: its SOLO. S/OFF: every SOLO off."
+        "TYPE a number, then push GRP A.",
+        "TYPE a channel number, then push CH.",
+        "PUSH GRP A: the channel joins it.",
+        "PUSH S to solo it, S/OFF for none.",
+        "WATCH its dashes light on the glass."
       ]
     }
   ]
