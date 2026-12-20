@@ -17,3 +17,8 @@
 .m526-mod .m526-h { color: #8a8d93; letter-spacing: 0.06em; font-size: clamp(4px, 1.3cqh, 9px); }
 .m526-mod .m526-on { color: #fff7e8; text-shadow: 0 0 3px rgba(255, 236, 200, 0.95), 0 0 8px rgba(255, 214, 150, 0.6); }
 .m526-mod .m526-mute { color: #ff4a3d; text-shadow: 0 0 3px rgba(255, 60, 40, 0.95), 0 0 8px rgba(255, 40, 20, 0.6); }
+/* a channel number is a key: its whole signal path (m526.ts m526Click; user, 2026-12-20: "clicking a single digit should
+   bring up that channel in a bucket by itself"); it looks as printed on the glass, and glows under the pointer */
+.m526-mod button.m526-ch { appearance: none; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 1px; }
+.m526-mod button.m526-ch:hover { color: #9fe8ff; text-shadow: 0 0 4px rgba(120, 220, 255, 0.9); }
+.m526-mod button.m526-ch:focus-visible { outline: 1px solid #9fe8ff; outline-offset: -1px; }
