@@ -23,8 +23,8 @@ import { faders, CHANNELS } from '../../Faders.WBSps.ca/web/faders';
 /** The channels on the glass. */
 export const GLASS = 48;
 
-/** One lit number: its text, its row from the top (0: the heading row), and its state. */
-type Cell = { text: string; row: number; lit?: 'on' | 'mute'; head?: boolean; why?: string };
+/** One lit number: its text `t` (kept short, held: launch size), its row from the top (0: the heading row), and its state. */
+type Cell = { t: string; row: number; lit?: 'on' | 'mute'; head?: boolean; why?: string };
 
 /** Escapes text for HTML (HyperText Markup Language). */
 const escapeHtml = (text: unknown): string => String(text ?? '').replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]!));
@@ -41,7 +41,7 @@ export function m526Html(first: number): string {
   const on = faders.online;
   const channels = on ? Array.from({ length: to - from + 1 }, (_, channelIndex) => faders.ch(from + channelIndex)) : [];
   const assigned = (channel: (typeof channels)[number]) => channel.m1 || channel.m2 || channel.subs.some(Boolean);
-  const left: Cell[] = [{ text: 'CHANNEL', row: 0, head: true }];
+  const left: Cell[] = [{ t: 'CHANNEL', row: 0, head: true }];
   for (let position = GLASS; position >= 1; position--) {
     const channelNumber = from + position - 1;
     if (channelNumber > CHANNELS) continue;
@@ -49,33 +49,33 @@ export function m526Html(first: number): string {
     const destination = channel ? [channel.m1 && 'M1', channel.m2 && 'M2', ...channel.subs.map((sub, subIndex) => sub && `SUB ${subIndex + 1}`)].filter(Boolean).join(' ') : '';
     const lit = channel && assigned(channel) ? (channel.on ? 'on' : 'mute') : undefined;
     const name = channel?.label ? ` ${channel.label}` : '';
-    left.push({ text: String(channelNumber), row: rowOf(position), lit, why: channel ? `CH ${channelNumber}${name}: ${destination ? `to ${destination}` : 'not assigned'}${channel.on ? '' : ', MUTED'}` : `CH ${channelNumber}` });
+    left.push({ t: String(channelNumber), row: rowOf(position), lit, why: channel ? `CH ${channelNumber}${name}: ${destination ? `to ${destination}` : 'not assigned'}${channel.on ? '' : ', MUTED'}` : `CH ${channelNumber}` });
   }
   const any = (test: (channel: (typeof channels)[number]) => boolean) => channels.some(test);
-  const right: Cell[] = [{ text: 'SPARE', row: 0, head: true }];
-  [4, 3, 2, 1].forEach((spare, spareIndex) => right.push({ text: String(spare), row: rowOf(48 - spareIndex), why: `SPARE ${spare}` }));
-  right.push({ text: 'AUX', row: rowOf(41), head: true });
+  const right: Cell[] = [{ t: 'SPARE', row: 0, head: true }];
+  [4, 3, 2, 1].forEach((spare, spareIndex) => right.push({ t: String(spare), row: rowOf(48 - spareIndex), why: `SPARE ${spare}` }));
+  right.push({ t: 'AUX', row: rowOf(41), head: true });
   for (let auxiliary = 8; auxiliary >= 1; auxiliary--) {
     const lit = auxiliary <= 4 && any((channel) => channel.on && !!channel.aux[auxiliary - 1]?.on && channel.aux[auxiliary - 1]!.level_db > -60) ? 'on' : undefined;
-    right.push({ text: String(auxiliary), row: rowOf(32 + auxiliary), lit, why: auxiliary <= 4 ? `AUX ${auxiliary}${lit ? ': a channel sends to it' : ''}` : `AUX ${auxiliary}: none on this console` });
+    right.push({ t: String(auxiliary), row: rowOf(32 + auxiliary), lit, why: auxiliary <= 4 ? `AUX ${auxiliary}${lit ? ': a channel sends to it' : ''}` : `AUX ${auxiliary}: none on this console` });
   }
-  right.push({ text: 'MSTR', row: rowOf(29), head: true });
+  right.push({ t: 'MSTR', row: rowOf(29), head: true });
   ([['2S', 2, true], ['2M', 2, false], ['1S', 1, true], ['1M', 1, false]] as const).forEach(([text, master, stereo], masterIndex) => {
     const lit = any((channel) => (master === 1 ? channel.m1 : channel.m2) && (!stereo || channel.stereo)) ? 'on' : undefined;
-    right.push({ text, row: rowOf(28 - masterIndex), lit, why: `MASTER ${master}${stereo ? ', a stereo channel' : ''}${lit ? ': assigned' : ''}` });
+    right.push({ t: text, row: rowOf(28 - masterIndex), lit, why: `MASTER ${master}${stereo ? ', a stereo channel' : ''}${lit ? ': assigned' : ''}` });
   });
-  right.push({ text: 'SUB', row: rowOf(20), head: true });
+  right.push({ t: 'SUB', row: rowOf(20), head: true });
   for (let subGroup = 8; subGroup >= 1; subGroup--) {
     const used = any((channel) => !!channel.subs[subGroup - 1]);
     const lit = used ? (on && !faders.group(subGroup).on ? 'mute' : 'on') : undefined;
-    right.push({ text: String(subGroup), row: rowOf(11 + subGroup), lit, why: `SUB ${subGroup}${used ? ': assigned' : ''}${lit === 'mute' ? ', MUTED' : ''}` });
+    right.push({ t: String(subGroup), row: rowOf(11 + subGroup), lit, why: `SUB ${subGroup}${used ? ': assigned' : ''}${lit === 'mute' ? ', MUTED' : ''}` });
   }
-  right.push({ text: 'MIX BUS', row: rowOf(9), head: true });
+  right.push({ t: 'MIX BUS', row: rowOf(9), head: true });
   for (let gcaGroup = 8; gcaGroup >= 1; gcaGroup--) {
     const lit = any((channel) => channel.gca === gcaGroup) ? 'on' : undefined;
-    right.push({ text: String(gcaGroup), row: rowOf(gcaGroup), lit, why: `MIX BUS ${gcaGroup} (GCA ${gcaGroup})${lit ? ': channels on it' : ''}` });
+    right.push({ t: String(gcaGroup), row: rowOf(gcaGroup), lit, why: `MIX BUS ${gcaGroup} (GCA ${gcaGroup})${lit ? ': channels on it' : ''}` });
   }
-  const cellHtml = (cell: Cell, column: 1 | 2) => `<span class="m526-n${cell.head ? ' m526-h' : ''}${cell.lit ? ` m526-${cell.lit}` : ''}" style="grid-area:${cell.row + 1}/${column}"${cell.why ? ` title="${escapeHtml(cell.why)}"` : ''}>${escapeHtml(cell.text)}</span>`;
+  const cellHtml = (cell: Cell, column: 1 | 2) => `<span class="m526-n${cell.head ? ' m526-h' : ''}${cell.lit ? ` m526-${cell.lit}` : ''}" style="grid-area:${cell.row + 1}/${column}"${cell.why ? ` title="${escapeHtml(cell.why)}"` : ''}>${escapeHtml(cell.t)}</span>`;
   const title = on ? `M526 CHANNEL STATUS: channels ${from}-${to}. Lit: assigned (white on, red muted)` : 'M526 CHANNEL STATUS: needs the Ward-Beck Audio Tap';
   return `<section class="wbs-mod m526-mod" data-m526="${from}" aria-label="${escapeHtml(title)}" title="${escapeHtml(title)}">
     <div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>M526</span></div>

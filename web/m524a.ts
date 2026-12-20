@@ -25,7 +25,8 @@ import { faders, CHANNELS } from '../../Faders.WBSps.ca/web/faders';
 import { GLASS, glassStart } from './m526';
 
 /** The pick: a channel or a sub-group, and the number typed so far. Kept for the page: every M524A shows the same. */
-const pick: { kind: 'ch' | 'sg'; number: number; typed: string; firstGroup: number; secondGroup: number } = { kind: 'ch', number: 0, typed: '', firstGroup: 1, secondGroup: 2 };
+/** Field names `n` (the picked number), `A` and `B` (the GCA groups) kept short: this file is loaded at launch and the minifier keeps property names (held: launch size). */
+const pick: { kind: 'ch' | 'sg'; n: number; typed: string; A: number; B: number } = { kind: 'ch', n: 0, typed: '', A: 1, B: 2 };
 const SUB_GROUPS = 8;
 
 const escapeHtml = (text: unknown): string => String(text ?? '').replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]!));
@@ -34,13 +35,13 @@ const escapeHtml = (text: unknown): string => String(text ?? '').replace(/[&<>"]
 function row(label: string, kind: 'ch' | 'sg', number: number): string {
   const fader = !faders.online ? null : kind === 'ch' ? faders.ch(number) : faders.group(number);
   const gca = kind === 'ch' ? (fader as { gca?: number } | null)?.gca ?? 0 : 0;
-  const onFirstGroup = !!gca && gca === pick.firstGroup, onSecondGroup = !!gca && gca === pick.secondGroup, on = fader?.on, solo = kind === 'ch' && !!(fader as { solo?: boolean } | null)?.solo;
-  const picked = pick.number === number && pick.kind === kind ? ' m524-pick' : '';
+  const onFirstGroup = !!gca && gca === pick.A, onSecondGroup = !!gca && gca === pick.B, on = fader?.on, solo = kind === 'ch' && !!(fader as { solo?: boolean } | null)?.solo;
+  const picked = pick.n === number && pick.kind === kind ? ' m524-pick' : '';
   const dash = (className: string, lit: string | false | undefined, why: string) => `<i class="m524-d ${className}${lit ? ` m524-${lit}` : ''}" title="${escapeHtml(why)}"></i>`;
   const who = kind === 'ch' ? `CH ${number}` : `SUB ${number}`;
   return `<div class="m524-row${picked}" data-m524-row="${kind}:${number}">
-    ${dash('m524-a', onFirstGroup && 'on', `${who}: GRP A (GCA ${pick.firstGroup}) ${onFirstGroup ? 'on it' : 'not on it'}`)}<b>${label}</b>${dash('m524-s', fader ? (on ? 'on' : 'mute') : false, `${who}: ${on ? 'ON' : 'MUTED'}`)}
-    ${dash('m524-s2', solo && 'solo', `${who}: SOLO ${solo ? 'on' : 'off'}`)}<b>${label}</b>${dash('m524-b', onSecondGroup && 'on', `${who}: GRP B (GCA ${pick.secondGroup}) ${onSecondGroup ? 'on it' : 'not on it'}`)}
+    ${dash('m524-a', onFirstGroup && 'on', `${who}: GRP A (GCA ${pick.A}) ${onFirstGroup ? 'on it' : 'not on it'}`)}<b>${label}</b>${dash('m524-s', fader ? (on ? 'on' : 'mute') : false, `${who}: ${on ? 'ON' : 'MUTED'}`)}
+    ${dash('m524-s2', solo && 'solo', `${who}: SOLO ${solo ? 'on' : 'off'}`)}<b>${label}</b>${dash('m524-b', onSecondGroup && 'on', `${who}: GRP B (GCA ${pick.B}) ${onSecondGroup ? 'on it' : 'not on it'}`)}
   </div>`;
 }
 
@@ -57,8 +58,8 @@ export function m524aHtml(first: number): string {
     blocks.push(`<div class="m524-blk">${rows.join('')}</div>`);
   }
   const keyButton = (key: string, label: string, className = '', subLabel = '') => `<button type="button" class="m524-k ${className}" data-m524="${key}"${faders.online ? '' : ' disabled'}>${label}${subLabel ? `<small>${subLabel}</small>` : ''}</button>`;
-  const pickText = pick.number ? `${pick.kind === 'ch' ? 'CH' : 'SUB'} ${pick.number}` : '—';
-  const source = pick.number && faders.online ? (pick.kind === 'ch' ? faders.ch(pick.number).label || faders.ch(pick.number).flow : faders.group(pick.number).label || faders.group(pick.number).flow) || 'NONE' : '—';
+  const pickText = pick.n ? `${pick.kind === 'ch' ? 'CH' : 'SUB'} ${pick.n}` : '—';
+  const source = pick.n && faders.online ? (pick.kind === 'ch' ? faders.ch(pick.n).label || faders.ch(pick.n).flow : faders.group(pick.n).label || faders.group(pick.n).flow) || 'NONE' : '—';
   return `<section class="wbs-mod m524a-mod" data-m524a="${from}" aria-label="M524A COMPUTER STATUS">
     <div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>M524A</span></div>
     <div class="m524-glass notranslate">
@@ -67,10 +68,10 @@ export function m524aHtml(first: number): string {
     </div>
     <div class="m524-keys">
       ${keyButton('soloff', 'S/OFF', 'm524-amber')}${keyButton('status', 'CH/S', 'm524-white')}${keyButton('solo', 'S', 'm524-amber')}${keyButton('soloff', 'S/OFF', 'm524-amber')}
-      <i class="m524-lamp${pick.number ? ' lit' : ''}" title="${pick.number ? `picked: ${pickText}` : 'nothing picked'}"></i>${keyButton('enter', 'ENTER', 'm524-white')}${keyButton('on', 'CH', 'm524-red')}${keyButton('b', 'GRP B', 'm524-red')}
+      <i class="m524-lamp${pick.n ? ' lit' : ''}" title="${pick.n ? `picked: ${pickText}` : 'nothing picked'}"></i>${keyButton('enter', 'ENTER', 'm524-white')}${keyButton('on', 'CH', 'm524-red')}${keyButton('b', 'GRP B', 'm524-red')}
     </div>
     <div class="m524-win notranslate">
-      <span>SWITCHER SOURCE<b>${escapeHtml(String(source).toUpperCase().slice(0, 14))}</b></span><span>MODE<b>A${pick.firstGroup} B${pick.secondGroup}</b></span>
+      <span>SWITCHER SOURCE<b>${escapeHtml(String(source).toUpperCase().slice(0, 14))}</b></span><span>MODE<b>A${pick.A} B${pick.B}</b></span>
       <span>PRE-SET<b>${escapeHtml(pick.typed || '—')}</b></span><span>CH/GRP<b>${escapeHtml(pickText)}</b></span>
     </div>
     <div class="m524-pad">
@@ -91,23 +92,23 @@ function redraw(): void {
 /** Does what key `key` says. Why: the keys of every M524A go through here (one listener for the page). */
 function press(key: string): void {
   const typed = +pick.typed;
-  const take = (kind: 'ch' | 'sg') => { const highest = kind === 'ch' ? CHANNELS : SUB_GROUPS; if (typed >= 1 && typed <= highest) { pick.kind = kind; pick.number = typed; } pick.typed = ''; };
-  const channel = pick.kind === 'ch' && pick.number ? faders.ch(pick.number) : null, group = pick.kind === 'sg' && pick.number ? faders.group(pick.number) : null;
-  const flip = (field: 'on') => { if (channel) faders.set({ ch: pick.number, [field]: !channel[field] }); else if (group) faders.set({ group: pick.number, [field]: !group[field] }); };
+  const take = (kind: 'ch' | 'sg') => { const highest = kind === 'ch' ? CHANNELS : SUB_GROUPS; if (typed >= 1 && typed <= highest) { pick.kind = kind; pick.n = typed; } pick.typed = ''; };
+  const channel = pick.kind === 'ch' && pick.n ? faders.ch(pick.n) : null, group = pick.kind === 'sg' && pick.n ? faders.group(pick.n) : null;
+  const flip = (field: 'on') => { if (channel) faders.set({ ch: pick.n, [field]: !channel[field] }); else if (group) faders.set({ group: pick.n, [field]: !group[field] }); };
   /** `GRP A` / `GRP B`: a number typed picks GCA number as the group; else the picked channel goes on it, or off it. */
-  const assignGroup = (which: 'firstGroup' | 'secondGroup') => {
+  const assignGroup = (which: 'A' | 'B') => {
     if (pick.typed) { if (typed >= 1 && typed <= 8) pick[which] = typed; pick.typed = ''; return; }
-    if (channel) faders.set({ ch: pick.number, gca: channel.gca === pick[which] ? 0 : pick[which] });
+    if (channel) faders.set({ ch: pick.n, gca: channel.gca === pick[which] ? 0 : pick[which] });
   };
   if (/^\d$/.test(key)) pick.typed = (pick.typed + key).replace(/^0+/, '').slice(0, 3);
   else if (key === 'clr') pick.typed = '';
   else if (key === 'ch' || key === 'enter') take('ch');
-  else if (key === 'sub') { if (pick.typed) take('sg'); else if (pick.number) pick.number = pick.number % (pick.kind === 'ch' ? CHANNELS : SUB_GROUPS) + 1; }
-  else if (key === 'a') assignGroup('firstGroup');
-  else if (key === 'b') assignGroup('secondGroup');
-  else if (key === 'exit') { if (pick.typed) assignGroup('secondGroup'); else pick.number = 0; }
+  else if (key === 'sub') { if (pick.typed) take('sg'); else if (pick.n) pick.n = pick.n % (pick.kind === 'ch' ? CHANNELS : SUB_GROUPS) + 1; }
+  else if (key === 'a') assignGroup('A');
+  else if (key === 'b') assignGroup('B');
+  else if (key === 'exit') { if (pick.typed) assignGroup('B'); else pick.n = 0; }
   else if (key === 'on') flip('on');
-  else if (key === 'solo') { if (channel) faders.set({ ch: pick.number, solo: !channel.solo }); }
+  else if (key === 'solo') { if (channel) faders.set({ ch: pick.n, solo: !channel.solo }); }
   else if (key === 'soloff') { for (let channelNumber = 1; channelNumber <= CHANNELS; channelNumber++) if (faders.ch(channelNumber).solo) faders.set({ ch: channelNumber, solo: false }); }
   else if (key === 'swr' || key === 'status') { /* `SWR` and `CH/S` show the pick's source and status: drawn below */ }
   redraw();
