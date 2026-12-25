@@ -9,8 +9,14 @@ submodule):
 node tools/module-test.mjs Status.WBSps.ca
 ```
 
-The command uses [test/module-test.json](test/module-test.json). It checks that CONSOLE → FADERS shows the M526, with
-its numbers, that no part goes out of its module, and that there is no script error.
+The command uses [test/module-test.json](test/module-test.json). It checks these items:
+
+- CONSOLE → FADERS shows the M526, with its numbers.
+- CONSOLE → FADER ROUTE shows the M524A, with its rows and keys.
+- No part goes out of its module.
+- There is no script error.
+
+Add `--golden` to compare each view with the files in `test/golden/`.
 
 ## Test by hand
 
@@ -19,6 +25,7 @@ its numbers, that no part goes out of its module, and that there is no script er
 3. Push CH ON off. Make sure that 1 turns red.
 4. Take channel 1 off M1, M2 and every SUB. Make sure that 1 goes dark.
 5. Bank to 49-56. Make sure that the glass shows 49 … 96.
+6. Push a number on the M526. Make sure that CH PATH opens for that channel.
 
 ### M524A
 
@@ -27,3 +34,7 @@ its numbers, that no part goes out of its module, and that there is no script er
 3. Push GRP A. Make sure that the GRP A dash of 1 lights (channel 1 on GCA 1), and the GCA key of its fader shows 1.
 4. Push GRP A again. Make sure that the dash goes dark.
 5. Push the red CH. Make sure that the left CH/S dash turns red, and CH ON of the fader goes off. Push it again.
+
+## Last test by hand
+
+Not recorded.
