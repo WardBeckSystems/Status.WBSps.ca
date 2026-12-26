@@ -23,6 +23,7 @@
  */
 
 import { faders, CHANNELS } from '../../Faders.WBSps.ca/web/faders';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** The channels on the glass. */
 export const GLASS = 48;
@@ -30,8 +31,6 @@ export const GLASS = 48;
 /** One lit number: its text `t` (kept short, held: launch size), its row from the top (0: the heading row), and its state. */
 type Cell = { t: string; row: number; lit?: 'on' | 'mute'; head?: boolean; why?: string; channel?: number };
 
-/** Escapes text for HTML (HyperText Markup Language). */
-const escapeHtml = (text: unknown): string => String(text ?? '').replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]!));
 
 /** The row of glass position `position` (48 at the top, 1 at the foot): the heading is row 0. */
 const rowOf = (position: number): number => GLASS + 1 - position;
@@ -80,13 +79,13 @@ export function m526Html(first: number): string {
     right.push({ t: String(gcaGroup), row: rowOf(gcaGroup), lit, why: `MIX BUS ${gcaGroup} (GCA ${gcaGroup})${lit ? ': channels on it' : ''}` });
   }
   const cellHtml = (cell: Cell, column: 1 | 2) => {
-    const classes = `m526-n${cell.head ? ' m526-h' : ''}${cell.lit ? ` m526-${cell.lit}` : ''}`, place = `style="grid-area:${cell.row + 1}/${column}"`, why = cell.why ? ` title="${escapeHtml(cell.why)}"` : '';
+    const classes = `m526-n${cell.head ? ' m526-h' : ''}${cell.lit ? ` m526-${cell.lit}` : ''}`, place = `style="grid-area:${cell.row + 1}/${column}"`, why = cell.why ? ` title="${escapeMarkup(cell.why)}"` : '';
     // a channel number: a key to its path (channelNumberClick)
-    if (cell.channel) return `<button type="button" class="${classes} m526-ch" ${place} data-m526-ch="${cell.channel}"${why} aria-label="${escapeHtml(cell.why ?? `CH ${cell.channel}`)}">${escapeHtml(cell.t)}</button>`;
-    return `<span class="${classes}" ${place}${why}>${escapeHtml(cell.t)}</span>`;
+    if (cell.channel) return `<button type="button" class="${classes} m526-ch" ${place} data-m526-ch="${cell.channel}"${why} aria-label="${escapeMarkup(cell.why ?? `CH ${cell.channel}`)}">${escapeMarkup(cell.t)}</button>`;
+    return `<span class="${classes}" ${place}${why}>${escapeMarkup(cell.t)}</span>`;
   };
   const title = on ? `M526 CHANNEL STATUS: channels ${from}-${to}. Lit: assigned (white on, red muted)` : 'M526 CHANNEL STATUS: needs the Ward-Beck Audio Tap';
-  return `<section class="wbs-mod m526-mod" data-m526="${from}" aria-label="${escapeHtml(title)}" title="${escapeHtml(title)}">
+  return `<section class="wbs-mod m526-mod" data-m526="${from}" aria-label="${escapeMarkup(title)}" title="${escapeMarkup(title)}">
     <div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>M526</span></div>
     <div class="m526-glass notranslate">${left.map((cell) => cellHtml(cell, 1)).join('')}${right.map((cell) => cellHtml(cell, 2)).join('')}</div>
     <div class="wbs-mod-does">CHANNEL STATUS</div>

@@ -23,13 +23,13 @@
 
 import { faders, CHANNELS } from '../../Faders.WBSps.ca/web/faders';
 import { GLASS, glassStart } from './m526';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** The pick: a channel or a sub-group, and the number typed so far. Kept for the page: every M524A shows the same. */
 /** Field names `n` (the picked number), `A` and `B` (the GCA groups) kept short: this file is loaded at launch and the minifier keeps property names (held: launch size). */
 const pick: { kind: 'ch' | 'sg'; n: number; typed: string; A: number; B: number } = { kind: 'ch', n: 0, typed: '', A: 1, B: 2 };
 const SUB_GROUPS = 8;
 
-const escapeHtml = (text: unknown): string => String(text ?? '').replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]!));
 
 /** One row of the glass: the number twice and its four dashes. */
 function row(label: string, kind: 'ch' | 'sg', number: number): string {
@@ -37,7 +37,7 @@ function row(label: string, kind: 'ch' | 'sg', number: number): string {
   const gca = kind === 'ch' ? (fader as { gca?: number } | null)?.gca ?? 0 : 0;
   const onFirstGroup = !!gca && gca === pick.A, onSecondGroup = !!gca && gca === pick.B, on = fader?.on, solo = kind === 'ch' && !!(fader as { solo?: boolean } | null)?.solo;
   const picked = pick.n === number && pick.kind === kind ? ' m524-pick' : '';
-  const dash = (className: string, lit: string | false | undefined, why: string) => `<i class="m524-d ${className}${lit ? ` m524-${lit}` : ''}" title="${escapeHtml(why)}"></i>`;
+  const dash = (className: string, lit: string | false | undefined, why: string) => `<i class="m524-d ${className}${lit ? ` m524-${lit}` : ''}" title="${escapeMarkup(why)}"></i>`;
   const who = kind === 'ch' ? `CH ${number}` : `SUB ${number}`;
   return `<div class="m524-row${picked}" data-m524-row="${kind}:${number}">
     ${dash('m524-a', onFirstGroup && 'on', `${who}: GRP A (GCA ${pick.A}) ${onFirstGroup ? 'on it' : 'not on it'}`)}<b>${label}</b>${dash('m524-s', fader ? (on ? 'on' : 'mute') : false, `${who}: ${on ? 'ON' : 'MUTED'}`)}
@@ -71,8 +71,8 @@ export function m524aHtml(first: number): string {
       <i class="m524-lamp${pick.n ? ' lit' : ''}" title="${pick.n ? `picked: ${pickText}` : 'nothing picked'}"></i>${keyButton('enter', 'ENTER', 'm524-white')}${keyButton('on', 'CH', 'm524-red')}${keyButton('b', 'GRP B', 'm524-red')}
     </div>
     <div class="m524-win notranslate">
-      <span>SWITCHER SOURCE<b>${escapeHtml(String(source).toUpperCase().slice(0, 14))}</b></span><span>MODE<b>A${pick.A} B${pick.B}</b></span>
-      <span>PRE-SET<b>${escapeHtml(pick.typed || '—')}</b></span><span>CH/GRP<b>${escapeHtml(pickText)}</b></span>
+      <span>SWITCHER SOURCE<b>${escapeMarkup(String(source).toUpperCase().slice(0, 14))}</b></span><span>MODE<b>A${pick.A} B${pick.B}</b></span>
+      <span>PRE-SET<b>${escapeMarkup(pick.typed || '—')}</b></span><span>CH/GRP<b>${escapeMarkup(pickText)}</b></span>
     </div>
     <div class="m524-pad">
       ${['1', '2', '3'].map((digit) => keyButton(digit, digit, 'm524-cap')).join('')}${keyButton('ch', 'CH', 'm524-cap')}
